@@ -1,0 +1,12 @@
+# Entorno virtual
+venv/
+
+# Configuración local de VS Code
+.vscode/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Archivos temporales de Jupyter
+.ipynb_checkpoints/
