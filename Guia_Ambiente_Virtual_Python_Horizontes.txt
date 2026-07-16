@@ -1,0 +1,214 @@
+============================================================
+  PROGRAMA HORIZONTES SENIOR - Ruta N + Platzi
+  GUIA: COMO CREAR UN AMBIENTE VIRTUAL EN PYTHON (VS Code)
+  Instructor: Daniel Roman
+============================================================
+
+Hola. Esta guia te lleva paso a paso para preparar tu
+"ambiente virtual" y dejar listo el proyecto de Python.
+Sigue los pasos en orden, sin saltarte ninguno.
+
+
+------------------------------------------------------------
+  PRIMERO: ¿POR QUE HACEMOS ESTO?
+------------------------------------------------------------
+
+Imagina que cada proyecto de Python es una RECETA DE COCINA.
+Un ambiente virtual es como tener una COCINA SEPARADA para
+cada receta: los ingredientes (las librerias) de un proyecto
+no se mezclan con los de otro.
+
+Lo hacemos por 3 razones:
+
+  1. AISLAMIENTO: cada proyecto usa sus propias versiones
+     de librerias, sin dañar a los demas.
+
+  2. REPRODUCIBILIDAD: todos en el curso podremos correr el
+     mismo proyecto y obtener los mismos resultados.
+
+  3. LIMPIEZA: tu Python principal queda intacto. Si algo
+     se daña, borras la carpeta y empiezas de nuevo.
+
+
+------------------------------------------------------------
+  ANTES DE EMPEZAR (REQUISITOS)
+------------------------------------------------------------
+
+  - Tener instalado Python (desde python.org)
+  - Tener instalado VS Code
+  - Tener la extension de Python (de Microsoft) en VS Code
+
+  *** MUY IMPORTANTE AL INSTALAR PYTHON ***
+  En la PRIMERA pantalla del instalador, marca la casilla
+  de abajo que dice:
+
+        "Add python.exe to PATH"
+
+  Marcala ANTES de hacer clic en "Install Now".
+  Si no la marcas, Windows no encontrara Python despues.
+
+
+------------------------------------------------------------
+  PASO 1 - CREAR LA CARPETA DEL PROYECTO
+------------------------------------------------------------
+
+  1. Crea una carpeta en tu computador, por ejemplo:
+        proyecto_parques
+
+  2. Abre VS Code.
+
+  3. Ve al menu:  Archivo  ->  Abrir carpeta
+     y selecciona la carpeta que creaste.
+
+
+------------------------------------------------------------
+  PASO 2 - ABRIR LA TERMINAL EN VS CODE
+------------------------------------------------------------
+
+  En el menu de arriba:  Terminal  ->  Nueva terminal
+
+  Se abrira una ventana abajo. Esa es la "terminal",
+  el lugar donde escribiremos los comandos.
+
+
+------------------------------------------------------------
+  PASO 3 - VERIFICAR QUE PYTHON FUNCIONA
+------------------------------------------------------------
+
+  Escribe este comando y presiona Enter:
+
+        py --version
+
+  Si te responde algo como "Python 3.12.x", PERFECTO.
+  En Windows usaremos siempre  "py".
+
+  >>> SI "py" NO FUNCIONA, prueba uno por uno:
+
+        python --version
+        python3 --version
+
+  El que te responda con un numero de version, ese usaras.
+
+  >>> SI NINGUNO FUNCIONA:
+  Python no esta instalado o no se marco la casilla del PATH.
+  Vuelve a instalar Python desde python.org y ESTA VEZ marca
+  la casilla "Add python.exe to PATH". Luego CIERRA y VUELVE
+  A ABRIR VS Code por completo.
+
+
+------------------------------------------------------------
+  PASO 4 - CREAR EL AMBIENTE VIRTUAL
+------------------------------------------------------------
+
+  Escribe (en Windows):
+
+        py -m venv venv
+
+  (Si en el Paso 3 te funciono "python" en vez de "py",
+   entonces escribe:  python -m venv venv)
+
+  Esto crea una carpeta llamada "venv" con tu cocina aislada.
+  Tardara unos segundos. No veras un mensaje de exito, es normal.
+
+
+------------------------------------------------------------
+  PASO 5 - ACTIVAR EL AMBIENTE
+------------------------------------------------------------
+
+  En WINDOWS (PowerShell), escribe:
+
+        .\venv\Scripts\Activate.ps1
+
+  En MAC o LINUX, escribe:
+
+        source venv/bin/activate
+
+  >>> COMO SABER SI FUNCIONO:
+  Al inicio de la linea de la terminal apareceran las
+  letras  (venv)  . Eso significa: "estas dentro de la
+  cocina aislada". 
+
+  >>> SI WINDOWS TE DA UN ERROR DE PERMISOS:
+  Escribe este comando UNA SOLA VEZ, presiona Enter y
+  cuando pregunte escribe la letra  S  y Enter:
+
+        Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+  Luego vuelve a intentar el comando de activar.
+
+
+------------------------------------------------------------
+  PASO 6 - SELECCIONAR EL INTERPRETE EN VS CODE
+------------------------------------------------------------
+
+  1. Presiona al mismo tiempo:  Ctrl + Shift + P
+  2. Escribe:  Python: Select Interpreter
+  3. Elige de la lista el que diga  "venv".
+
+  Con esto VS Code usara tu ambiente automaticamente.
+
+
+------------------------------------------------------------
+  PASO 7 - INSTALAR LAS LIBRERIAS
+------------------------------------------------------------
+
+  Asegurate de ver  (venv)  al inicio de la linea.
+  Luego copia y pega este comando completo y presiona Enter:
+
+        pip install pandas numpy matplotlib seaborn scikit-learn openpyxl jupyter
+
+  Tardara un par de minutos. Vera muchos textos pasando:
+  es normal, esta descargando las herramientas.
+
+
+------------------------------------------------------------
+  PASO 8 - GUARDAR LA LISTA DE LIBRERIAS
+------------------------------------------------------------
+
+  Escribe:
+
+        pip freeze > requirements.txt
+
+  Esto crea un archivo con la lista exacta de librerias,
+  para que cualquiera pueda recrear el mismo ambiente.
+
+
+------------------------------------------------------------
+  PASO 9 - LISTO PARA TRABAJAR
+------------------------------------------------------------
+
+  Crea un archivo nuevo llamado:  analisis_parques.ipynb
+  Abrelo. Cuando VS Code pregunte por el "kernel",
+  elige el de tu  venv.
+
+  Ya puedes empezar a programar.
+
+
+------------------------------------------------------------
+  COMANDOS UTILES PARA RECORDAR
+------------------------------------------------------------
+
+  Salir del ambiente virtual:
+        deactivate
+
+  Volver a activarlo (otro dia):
+        .\venv\Scripts\Activate.ps1     (Windows)
+        source venv/bin/activate        (Mac/Linux)
+
+
+------------------------------------------------------------
+  ¿TE QUEDASTE ATASCADO?
+------------------------------------------------------------
+
+  El error mas comun es:
+  "El termino 'python' no se reconoce..."
+
+  Solucion rapida: usa  "py"  en lugar de  "python".
+  Si aun asi falla, revisa el PASO 3 de esta guia.
+
+  Anota en que paso te quedaste y escribelo en el grupo
+  para resolverlo en clase. Nadie se queda atras.
+
+============================================================
+  Horizontes Senior - Analitica de Datos con Python
+============================================================

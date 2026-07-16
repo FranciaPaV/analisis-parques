@@ -1,0 +1,13 @@
+﻿# Entorno virtual (NUNCA subir)
+venv/
+
+# Datos (bases con info de visitantes)
+*.csv
+*.xlsx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
