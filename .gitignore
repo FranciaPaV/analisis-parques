@@ -1,5 +1,6 @@
 ﻿# Entorno virtual (NUNCA subir)
 venv/
+venv_py310/
 
 # Datos (bases con info de visitantes)
 *.csv
@@ -11,3 +12,8 @@ venv/
 # Python
 __pycache__/
 *.pyc
+
+# Archivos temporales
+catboost_info/
+*.log
+~$*
